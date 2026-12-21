@@ -1,17 +1,101 @@
 {
-  "model_id": "NVY-XR-001",
-  "body_zone": "forearm_right",
-  "scale_mm": { "width": 120, "height": 180, "curvature_notes": "изгиб у запястья" },
-  "visibility": "private_client_only",
-  "consent_signed": true,
-  "workshop_links": {
-    "scan_device": "EX Star Shining 3D",
-    "jig_print": "Creality Ender V3",
-    "cnc_fixture": "Two Trees 450"
-  },
-  "fdl_note": {
-    "thesis": "плоский эскиз теряет пропорции на рельефе",
-    "antithesis": "3D-скан раскрывает искажения до нанесения",
-    "synthesis": "утверждённая развёртка + опциональный шаблон"
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NOVEYA Creative XR Hub Card Schema",
+  "type": "object",
+  "required": [
+    "model_id",
+    "track",
+    "access_level",
+    "consent_and_license",
+    "production_cost_ref"
+  ],
+  "properties": {
+    "model_id": {
+      "type": "string",
+      "pattern": "^NVY-XR-[0-9]{3,}$",
+      "description": "Уникальный идентификатор карточки в репозитории и Notion"
+    },
+    "track": {
+      "type": "string",
+      "enum": [
+        "tattoo-anatomy",
+        "salon-tooling",
+        "heritage-form",
+        "audio-room"
+      ],
+      "description": "Направление кластера: примерка по скану, оснастка/лекала, учебные формы, звуковые композиции Анны"
+    },
+    "access_level": {
+      "type": "string",
+      "enum": [
+        "public",
+        "member",
+        "partner_salon"
+      ],
+      "description": "Уровень доступа: GitHub Pages/каталог, участники НОВЕЯ, пилотные салоны по паролю"
+    },
+    "consent_and_license": {
+      "type": "object",
+      "required": ["consent_status", "license"],
+      "properties": {
+        "consent_status": {
+          "type": "string",
+          "enum": [
+            "anonymized_verified",
+            "curator_approved",
+            "not_applicable"
+          ]
+        },
+        "license": {
+          "type": "string",
+          "enum": [
+            "CC-BY-4.0",
+            "CC0-1.0",
+            "no-remix"
+          ]
+        },
+        "consent_doc_ref": {
+          "type": "string",
+          "description": "Внутренний код расписки в приватном контуре (без ФИО и контактов)"
+        }
+      }
+    },
+    "production_cost_ref": {
+      "type": "object",
+      "required": ["notion_calc_id"],
+      "properties": {
+        "notion_calc_id": {
+          "type": "string",
+          "description": "ID записи в 3D Printing Cost Calculator / Orders / Reports"
+        },
+        "ops_time_log_ref": {
+          "type": "string",
+          "description": "Связь с журналом сессий/станков (например, date+operator+artifact_id)"
+        },
+        "scan_minutes": { "type": "number", "minimum": 0 },
+        "filament_grams": { "type": "number", "minimum": 0 },
+        "postprocess_minutes": { "type": "number", "minimum": 0 },
+        "equipment": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "classroom_links": {
+      "type": "object",
+      "properties": {
+        "notion_work_id": { "type": "string" },
+        "class_track": { "type": "string" },
+        "fdl_token": { "type": "string" }
+      }
+    },
+    "fdl_note": {
+      "type": "object",
+      "properties": {
+        "thesis": { "type": "string" },
+        "antithesis": { "type": "string" },
+        "synthesis": { "type": "string" }
+      }
+    }
   }
 }
