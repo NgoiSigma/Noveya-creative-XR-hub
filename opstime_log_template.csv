@@ -1,3 +1,5 @@
-date,operator,role,room_cam_ref,task_type,equipment_used,duration_min,artifact_id,status
-2026-12-21,Никита,3D/XR_инженер,CAM-01_session_a,scan_retopo,EX_Star_Shining_3D,90,NVY-XR-001,draft
-2026-12-21,Анна,тату_куратор,CAM-01_session_a,anatomy_check,WP_Viewer,45,NVY-XR-001,approved
+log_id,date,item_id,track,operator,equipment_used,scan_prep_min,print_cnc_hours,material_type,material_weight_g,energy_kwh,consent_doc_id,status,notes
+LOG-2026-001,2026-12-21,demo-forearm-01,tattoo-anatomy,Никита / Анна,Shining 3D EXStar + Dell 7500,45,0,none,0,0.2,CONSENT-ANON-01,published,Калібрована навчальна сітка передпліччя (Draco .glb 3.2 MB)
+LOG-2026-002,2026-12-21,tooling-holder-01,salon-tooling,Никита,Creality Ender V3,30,2.5,PETG,68,0.4,OPEN-CCBY-01,published,Тримач роторної машинки та картриджів; поза зоною прямого контакту
+LOG-2026-003,2026-12-21,audio-room-01,audio-room,Анна,Фортепіано / DAW,60,0,digital,0,0.1,OPEN-CCBY-02,published,Звуковий шар для XR-кімнати №1
+LOG-2026-004,2026-12-21,partner-scar-case-01,tattoo-anatomy,Анна / Салон-партнер,Shining 3D EXStar,40,0,none,0,0.2,CONSENT-PARTNER-04,partner_only,Пілотна примірка перекриття шраму; оригінал на NAS
