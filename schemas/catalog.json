@@ -66,6 +66,20 @@
       "glb_url": "https://modelviewer.dev",
       "audio_url": "",
       "description": "Закритий робочий макет для узгодження посадки ескізу з майстром салону-партнера."
-    }
+    },
+    {
+      "id": "statuette-nova-01",
+      "title": "Статуэтка «Символ НОВЕЯ» + рельефный чертёж",
+      "track": "heritage-form",
+      "track_label": "Навчальні форми",
+      "access_level": "public",
+      "glb_url": "../assets/glb/statuette-nova-01.glb",
+      "blueprint_url": "../assets/blueprints/statuette-nova-01.pdf",
+      "manufacturing": {
+      "targets": ["ender-v3", "bambu-x1c", "tts-450"],
+      "default_target": "bambu-x1c",
+      "material_hint": "PLA / PETG / CF-профиль",
+      "job_queue_endpoint": ""
+ }
   ]
 }
