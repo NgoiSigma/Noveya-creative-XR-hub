@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.1.0",
+  "hub": "NOVEYA Creative XR Hub",
+  "updated_at": "2026-12-21",
+  "items": [
+    {
+      "id": "demo-forearm-01",
+      "title": "Навчальна болванка: Передпліччя (калібрована сітка)",
+      "track": "tattoo-anatomy",
+      "track_label": "Анатомія та примірка",
+      "access_level": "public",
+      "zone": "Передпліччя (ліве)",
+      "scale_mm": "260 × 95 × 88 мм",
+      "license": "CC-BY-4.0 (без реміксу біометрії)",
+      "consent_status": "Обезличено • Верифіковано",
+      "production_cost_ref": "LOG-2026-001",
+      "author": "Никита / Анна (НГОИ)",
+      "glb_url": "https://modelviewer.dev",
+      "audio_url": "",
+      "description": "Базова обезличена 3D-сітка для перевірки розгортки орнаменту та стикування ескізу на рельєфі м'язів перед сеансом."
+    },
+    {
+      "id": "tooling-holder-01",
+      "title": "Тримач тату-машинки та картриджів (Creality Ender V3)",
+      "track": "salon-tooling",
+      "track_label": "Оснастка 3D-друк",
+      "access_level": "public",
+      "zone": "Робоче місце майстра",
+      "scale_mm": "140 × 85 × 60 мм",
+      "license": "CC-BY-4.0 (відкритий шаблон)",
+      "consent_status": "Відкрита розробка кластера",
+      "production_cost_ref": "LOG-2026-002",
+      "author": "Никита (ЧПУ / 3D-друк)",
+      "glb_url": "https://modelviewer.dev",
+      "audio_url": "",
+      "description": "Модульна підставка під роторну машинку. Використовувати поза зоною прямого контакту або з бар'єрним захистом."
+    },
+    {
+      "id": "audio-room-01",
+      "title": "Звукова кімната №1: Гармонія форми та ритму",
+      "track": "audio-room",
+      "track_label": "Звукова XR-кімната",
+      "access_level": "public",
+      "zone": "XR-простір класу",
+      "scale_mm": "Масштаб 1:1",
+      "license": "CC-BY-4.0",
+      "consent_status": "Авторський трек кластера",
+      "production_cost_ref": "LOG-2026-003",
+      "author": "Анна (музично-педагогічний трек)",
+      "glb_url": "https://modelviewer.dev",
+      "audio_url": "https://google.com",
+      "description": "Фортепіанна та генеративна звукова композиція для віртуального класу «Мистецтво творити свідомо»."
+    },
+    {
+      "id": "partner-scar-case-01",
+      "title": "[ПІЛОТ САЛОНУ] Скан плеча під перекриття шраму #04",
+      "track": "tattoo-anatomy",
+      "track_label": "Анатомія та примірка",
+      "access_level": "partner_salon",
+      "zone": "Дельтоподібний м'яз",
+      "scale_mm": "190 × 140 × 110 мм",
+      "license": "Приватна примірка (No-Remix)",
+      "consent_status": "Згода клієнта №04 підписана",
+      "production_cost_ref": "LOG-2026-004",
+      "author": "Анна / Салон-партнер",
+      "glb_url": "https://modelviewer.dev",
+      "audio_url": "",
+      "description": "Закритий робочий макет для узгодження посадки ескізу з майстром салону-партнера."
+    }
+  ]
+}
