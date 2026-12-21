@@ -1,38 +1,492 @@
-<!doctype html>
-<html lang="ru">
+<!DOCTYPE html>
+<html lang="uk">
 <head>
-  <meta charset="utf-8" />
-  <title>NOVEYA XR — Примерка 3D-тату</title>
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVEYA Creative XR Hub — 3D & AR Галерея</title>
+  <!-- Google Model Viewer для 3D и мобильного AR без установки приложений -->
+  <script type="module" src="https://googleapis.com"></script>
   <style>
-    .xr-wrap { max-width: 960px; margin: 0 auto; font-family: system-ui, sans-serif; }
-    model-viewer { width: 100%; height: 520px; background: #111; border-radius: 12px; }
-    .controls { display: flex; gap: 12px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+    :root {
+      --bg: #0f1115;
+      --surface: #181c23;
+      --surface-hover: #212731;
+      --border: #2a313d;
+      --text: #eef1f6;
+      --muted: #9aa4b2;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --partner: #f59e0b;
+      --ok: #22c55e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover { background: var(--surface-hover); border-color: var(--accent); }
+    .btn-partner.active { border-color: var(--partner); color: var(--partner); }
+
+    /* Фильтры треков */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .filter-btn:hover { color: var(--text); border-color: #424d60; }
+    .filter-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Основная сетка: вьюер + список карточек */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .viewer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      position: sticky;
+      top: 16px;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 440px;
+      background: radial-gradient(circle at center, #1f2633 0%, #11141a 100%);
+      --poster-color: transparent;
+    }
+
+    .viewer-info {
+      padding: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #232934;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge.track { color: var(--accent); border-color: rgba(56, 189, 248, 0.35); }
+    .badge.partner { color: var(--partner); border-color: rgba(245, 158, 11, 0.4); }
+    .badge.license { color: var(--ok); border-color: rgba(34, 197, 94, 0.35); }
+
+    .viewer-info h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .viewer-info p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 0.84rem;
+      background: #12151b;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .meta-grid span { color: var(--muted); }
+
+    .audio-box {
+      margin-top: 12px;
+      padding: 10px;
+      background: #12151b;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .audio-box.visible { display: block; }
+    .audio-box label { display: block; font-size: 0.82rem; color: var(--accent); margin-bottom: 6px; }
+    audio { width: 100%; height: 34px; }
+
+    /* Список карточек справа */
+    .catalog {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .item-card:hover { background: var(--surface-hover); }
+    .item-card.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .item-card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .item-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
   </style>
 </head>
 <body>
-  <div class="xr-wrap">
-    <model-viewer id="viewer" src="/assets/samples/forearm_scan.glb" camera-controls auto-rotate ar></model-viewer>
-    <div class="controls">
-      <label>Зона:
-        <select id="zone">
-          <option value="/assets/samples/forearm_scan.glb">Предплечье</option>
-          <option value="/assets/samples/shoulder_scan.glb">Плечо</option>
-          <option value="/assets/samples/back_scan.glb">Спина</option>
-        </select>
-      </label>
-      <label>Прозрачность эскиза:
-        <input id="opacity" type="range" min="0" max="1" step="0.05" value="0.85" />
-      </label>
-    </div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>NOVEYA Creative XR Hub</h1>
+        <p>Віртуальний клас творчого розвитку • 3D-сканування, оснастка та XR-галерея</p>
+      </div>
+      <div class="header-actions">
+        <button id="partnerToggleBtn" class="btn btn-partner" onclick="togglePartnerAccess()">🔒 Режим салону-партнера</button>
+        <a class="btn" href="https://wordpress.com" target="_blank" rel="noopener">← На сайт НОВЕЯ</a>
+      </div>
+    </header>
+
+    <!-- Кнопки фильтрации по трекам -->
+    <nav class="filters" aria-label="Фільтр за напрямками">
+      <button class="filter-btn active" data-track="all">Усі матеріали</button>
+      <button class="filter-btn" data-track="tattoo-anatomy">🦾 Анатомія та примірка тату</button>
+      <button class="filter-btn" data-track="salon-tooling">🛠️ Оснастка та лекала (3D-друк)</button>
+      <button class="filter-btn" data-track="audio-room">🎹 Звукові XR-кімнати</button>
+    </nav>
+
+    <main class="workspace">
+      <!-- Левая колонка: 3D/AR вьюер -->
+      <section class="viewer-card">
+        <model-viewer
+          id="xrViewer"
+          src=""
+          alt="3D модель NOVEYA XR Hub"
+          camera-controls
+          auto-rotate
+          shadow-intensity="1"
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+          touch-action="pan-y">
+        </model-viewer>
+
+        <div class="viewer-info">
+          <div class="badges" id="viewerBadges"></div>
+          <h2 id="viewerTitle">Завантаження моделі...</h2>
+          <p id="viewerDesc"></p>
+
+          <div class="meta-grid" id="viewerMeta"></div>
+
+          <div class="audio-box" id="audioBox">
+            <label id="audioLabel">Аудіо-супровід XR-простору (Анна):</label>
+            <audio id="xrAudio" controls preload="none"></audio>
+          </div>
+        </div>
+      </section>
+
+      <!-- Правая колонка: список карточек -->
+      <section class="catalog" id="catalogList"></section>
+    </main>
+
+    <footer>
+      <span>Ліцензія коду: MIT • Референси: CC-BY-4.0 • Персональні скани без реміксу</span>
+      <span id="statusLine">Контур: Публічна вітрина (Hub B)</span>
+    </footer>
   </div>
+
   <script>
-    const viewer = document.getElementById('viewer');
-    document.getElementById('zone').addEventListener('change', e => viewer.src = e.target.value);
-    document.getElementById('opacity').addEventListener('input', e => {
-      const mat = viewer.model?.materials?.[1]; // опциональный слой-декал
-      if (mat) mat.pbrMetallicRoughness.baseColorFactor[3] = parseFloat(e.target.value);
-    });
-  </script>
-</body>
-</html>
+    // Демо-каталог (используется автоматически, если нет внешнего ../schemas/catalog.json)
+    const FALLBACK_CATALOG = [
+      {
+        id: "demo-forearm-01",
+        title: "Навчальна болванка: Передпліччя (калібрована сітка)",
+        track: "tattoo-anatomy",
+        track_label: "Анатомія та примірка",
+        access_level: "public",
+        zone: "Передпліччя (ліве)",
+        scale_mm: "260 × 95 × 88 мм",
+        license: "CC-BY-4.0 (без реміксу біометрії)",
+        consent_status: "Обезличено • Верифіковано",
+        author: "Никита / Анна (НГОИ)",
+        glb_url: "https://modelviewer.dev",
+        audio_url: "",
+        description: "Базова обезличена 3D-сітка для перевірки розгортки орнаменту та стикування ескізу на рельєфі м'язів перед сеансом."
+      },
+      {
+        id: "tooling-holder-01",
+        title: "Тримач тату-машинки та картриджів (Creality Ender V3)",
+        track: "salon-tooling",
+        track_label: "Оснастка 3D-друк",
+        access_level: "public",
+        zone: "Робоче місце майстра",
+        scale_mm: "140 × 85 × 60 мм",
+        license: "CC-BY-4.0 (відкритий шаблон)",
+        consent_status: "Відкрита розробка кластера",
+        author: "Никита (ЧПУ / 3D-друк)",
+        glb_url: "https://modelviewer.dev",
+        audio_url: "",
+        description: "Модульна підставка під роторну машинку. Використовувати поза зоною прямого контакту або з бар'єрним захистом."
+      },
+      {
+        id: "audio-room-01",
+        title: "Звукова кімната №1: Гармонія форми та ритму",
+        track: "audio-room",
+        track_label: "Звукова XR-кімната",
+        access_level: "public",
+        zone: "XR-простір класу",
+        scale_mm: "Масштаб 1:1",
+        license: "CC-BY-4.0",
+        consent_status: "Авторський трек кластера",
+        author: "Анна (музично-педагогічний трек)",
+        glb_url: "https://modelviewer.dev",
+audio_url: "google.com",
+description: "Фортепіанна та генеративна звукова композиція для віртуального класу «Мистецтво творити свідомо»."
+},
+{
+id: "partner-scar-case-01",
+title: "[ПІЛОТ САЛОНУ] Скан плеча під перекриття шраму #04",
+track: "tattoo-anatomy",
+track_label: "Анатомія та примірка",
+access_level: "partner_salon",
+zone: "Дельтоподібний м'яз",
+scale_mm: "190 × 140 × 110 мм",
+license: "Приватна примірка (No-Remix)",
+consent_status: "Згода клієнта №04 підписана",
+author: "Анна / Салон-партнер",
+glb_url: "modelviewer.dev",
+audio_url: "",
+description: "Закритий робочий макет для узгодження посадки ескізу з майстром салону-партнера."
+}
+];
+// Ключ доступа для пилота (можно поменять на свой)
+const PARTNER_PASSCODE = "NOVEYA2026";
+let catalogData = [];
+let currentTrack = "all";
+let partnerUnlocked = false;
+let selectedId = null;
+async function init() {
+// Проверка URL-параметра ?mode=partner
+const params = new URLSearchParams(window.location.search);
+if (params.get("key") === PARTNER_PASSCODE) {
+partnerUnlocked = true;
+}
+try {
+const response = await fetch("../schemas/catalog.json", { cache: "no-store" });
+if (response.ok) {
+const json = await response.json();
+catalogData = Array.isArray(json.items) ? json.items : FALLBACK_CATALOG;
+} else {
+catalogData = FALLBACK_CATALOG;
+}
+} catch (e) {
+catalogData = FALLBACK_CATALOG;
+}
+updatePartnerUI();
+bindFilterButtons();
+renderCatalog();
+}
+function togglePartnerAccess() {
+if (partnerUnlocked) {
+partnerUnlocked = false;
+updatePartnerUI();
+renderCatalog();
+return;
+}
+const code = prompt("Введіть код доступу салону-партнера (пілот НОВЕЯ):");
+if (code && code.trim() === PARTNER_PASSCODE) {
+partnerUnlocked = true;
+updatePartnerUI();
+renderCatalog();
+} else if (code !== null) {
+alert("Невірний код доступу.");
+}
+}
+function updatePartnerUI() {
+const btn = document.getElementById("partnerToggleBtn");
+const status = document.getElementById("statusLine");
+if (partnerUnlocked) {
+btn.classList.add("active");
+btn.textContent = "🔓 Салон-партнер: АКТИВНО";
+status.textContent = "Контур: Публічна вітрина + Пілот салонів-партнерів";
+} else {
+btn.classList.remove("active");
+btn.textContent = "🔒 Режим салону-партнера";
+status.textContent = "Контур: Публічна вітрина (Hub B)";
+}
+}
+function bindFilterButtons() {
+document.querySelectorAll(".filter-btn").forEach(btn => {
+btn.addEventListener("click", () => {
+document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+btn.classList.add("active");
+currentTrack = btn.dataset.track;
+renderCatalog();
+});
+});
+}
+function renderCatalog() {
+const listEl = document.getElementById("catalogList");
+listEl.innerHTML = "";
+const visibleItems = catalogData.filter(item => {
+if (item.access_level === "partner_salon" && !partnerUnlocked) return false;
+if (currentTrack !== "all" && item.track !== currentTrack) return false;
+return true;
+});
+if (visibleItems.length === 0) {
+listEl.innerHTML = <div class="item-card"><p>У цій категорії поки немає опублікованих моделей.</p></div>;
+return;
+}
+// Если текущая выбранная модель скрыта фильтром — выбираем первую доступную
+if (!visibleItems.some(i => i.id === selectedId)) {
+selectedId = visibleItems[0].id;
+}
+visibleItems.forEach(item => {
+const card = document.createElement("div");
+card.className = "item-card" + (item.id === selectedId ? " selected" : "");
+card.innerHTML = `
+
+${item.track_label}
+${item.access_level === "partner_salon" ? 'Партнерський пілот' : ''}
+
+${item.title}
+\({item.zone} • \){item.scale_mm}
+`;
+card.addEventListener("click", () => {
+selectedId = item.id;
+renderCatalog();
+});
+listEl.appendChild(card);
+});
+const activeItem = visibleItems.find(i => i.id === selectedId) || visibleItems[0];
+loadIntoViewer(activeItem);
+}
+function loadIntoViewer(item) {
+const viewer = document.getElementById("xrViewer");
+viewer.src = item.glb_url;
+viewer.alt = item.title;
+document.getElementById("viewerTitle").textContent = item.title;
+document.getElementById("viewerDesc").textContent = item.description;
+const badgesEl = document.getElementById("viewerBadges");
+badgesEl.innerHTML = <span class="badge track">${item.track_label}</span> <span class="badge license">${item.license}</span> ${item.access_level === "partner_salon" ? '<span class="badge partner">Доступ салону-партнера</span>' : ''};
+document.getElementById("viewerMeta").innerHTML = <div><span>Зона / Призначення:</span><br><strong>${item.zone}</strong></div> <div><span>Габарити / Масштаб:</span><br><strong>${item.scale_mm}</strong></div> <div><span>Статус верифікації:</span><br><strong>${item.consent_status}</strong></div> <div><span>Учасники НГОИ:</span><br><strong>${item.author}</strong></div>;
+const audioBox = document.getElementById("audioBox");
+const audioEl = document.getElementById("xrAudio");
+if (item.audio_url) {
+audioEl.src = item.audio_url;
+audioBox.classList.add("visible");
+} else {
+audioEl.pause();
+audioEl.src = "";
+audioBox.classList.remove("visible");
+}
+}
+init();
+    
