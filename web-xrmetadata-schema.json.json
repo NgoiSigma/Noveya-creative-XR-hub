@@ -1,0 +1,17 @@
+{
+  "model_id": "NVY-XR-001",
+  "body_zone": "forearm_right",
+  "scale_mm": { "width": 120, "height": 180, "curvature_notes": "изгиб у запястья" },
+  "visibility": "private_client_only",
+  "consent_signed": true,
+  "workshop_links": {
+    "scan_device": "EX Star Shining 3D",
+    "jig_print": "Creality Ender V3",
+    "cnc_fixture": "Two Trees 450"
+  },
+  "fdl_note": {
+    "thesis": "плоский эскиз теряет пропорции на рельефе",
+    "antithesis": "3D-скан раскрывает искажения до нанесения",
+    "synthesis": "утверждённая развёртка + опциональный шаблон"
+  }
+}
