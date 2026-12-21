@@ -1,0 +1,22 @@
+{
+  "model_id": "NVY-XR-002",
+  "track": "salon-tooling",
+  "access_level": "partner_salon",
+  "consent_and_license": {
+    "consent_status": "not_applicable",
+    "license": "CC-BY-4.0"
+  },
+  "production_cost_ref": {
+    "notion_calc_id": "CALC-3DP-014",
+    "ops_time_log_ref": "2026-12-21_nikita_NVY-XR-002",
+    "scan_minutes": 0,
+    "filament_grams": 85,
+    "postprocess_minutes": 25,
+    "equipment": ["Creality Ender V3", "Two Trees 450"]
+  },
+  "classroom_links": {
+    "notion_work_id": "WORK-XR-012",
+    "class_track": "Engineering / Craft",
+    "fdl_token": "FDL-SALON-JIG-01"
+  }
+}
